@@ -2,9 +2,13 @@
 
 Your project turns a passage of text into questions and answers that can be used for quizzes or study materials. It also attempts to create multiple-choice questions by adding incorrect answer options, called **distractors**.
 
-The central idea is:
+The interactive user flow starts with a **paragraph**. The notebook automatically finds candidate answers, then generates either short question-and-answer pairs or multiple-choice questions. To choose the output type, run the corresponding notebook demo cell; there is currently no single selection menu.
 
-> Give a language model a passage and an answer, and ask it to generate a question whose answer should be that answer.
+Inside the question-generation step, the central idea is:
+
+> Give a language model a passage or sentence and a selected answer, and ask it to generate a question whose answer should be that answer.
+
+In the interactive demos, the answer is selected automatically using spaCy; the user does not need to enter it.
 
 For example:
 
@@ -45,9 +49,11 @@ The word **draft** is important: the saved examples show that the system can pro
 
 ## 1.2 What is the input and output?
 
-The project has two main modes.
+From a user's perspective, enter a paragraph and run the short Q&A demo or the MCQ demo. The notebook provides these as separate cells rather than a single question-type selection interface. Each interactive demo extracts possible answers automatically.
 
-### Mode A: Answer-aware question generation
+The notebook also contains a separate training and evaluation workflow that uses provided answers. Understanding both workflows helps explain how the system works.
+
+### Mode A: Answer-aware question generation (training and direct inference)
 
 **Input:**
 
@@ -61,7 +67,7 @@ The project has two main modes.
 
 This is the mode used for training and evaluating your own T5 model.
 
-### Mode B: Automatic answer selection and question generation
+### Mode B: Automatic answer selection and question generation (interactive demos)
 
 **Input:**
 
@@ -72,6 +78,15 @@ This is the mode used for training and evaluating your own T5 model.
 - Several question-answer pairs or MCQs.
 
 The interactive demos use spaCy to identify candidate answers, then pass each candidate to a separate pretrained question-generation model.
+
+### How to run the interactive demos
+
+1. Open `nlp-qna-project.ipynb` in Jupyter or Kaggle.
+2. Install the dependencies using the notebook's installation cell. PyTorch and the spaCy English model are required; downloading the pretrained model and spaCy model initially requires internet access.
+3. In **Section 16 ? User Input Demo**, run the short Q&A cell or the MCQ cell. These are cells 38 and 39 when counted from zero. Each loads its own model and prompts for a paragraph.
+4. Enter your paragraph and review the generated questions and answers.
+
+A GPU can speed up inference, but the demos select CPU if a GPU is unavailable. The earlier training section uses Kaggle-specific checkpoint paths and is separate from these demos.
 
 ## 1.3 What kind of NLP problem is this?
 
